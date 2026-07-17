@@ -34,7 +34,7 @@ Felania Community installs one outbound-only Agent on each device. It collects h
 
 Community Edition intentionally provisions one local Owner and one workspace. Public registration, trials, Stripe billing, the Felania support inbox, team invitations, and SaaS administration endpoints are disabled.
 
-The managed service adds hosted operations, upgrades, a managed recovery path, team onboarding, and commercial support. See the honest [Self-hosted vs Managed Cloud comparison](https://felania.com/self-hosted-vs-cloud) before choosing. It may include additional cloud or enterprise capabilities that are not part of this repository.
+The managed service adds hosted operations, upgrades, a managed recovery path, team onboarding, and commercial support. See the honest [Self-hosted vs Managed Cloud comparison](https://felania.com/self-hosted-vs-cloud?utm_source=github&utm_medium=community-readme&utm_campaign=managed-cloud) before choosing. It may include additional cloud or enterprise capabilities that are not part of this repository.
 
 ## Requirements
 
