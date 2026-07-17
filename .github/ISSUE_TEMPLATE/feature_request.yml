@@ -1,0 +1,34 @@
+name: Feature request
+description: Propose a scoped improvement to Felania Community
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Describe the operator problem before prescribing an implementation. Large protocol, schema, or trust-boundary changes should begin in Discussions.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Operator problem
+      description: What is difficult or impossible today, and who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe the observable result, including any safety constraints.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workflows or workarounds you tried.
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Security and Community boundary
+      description: Does this affect root Agent actions, tokens, secrets, network access, multi-user behavior, or SaaS-only capabilities?
+    validations:
+      required: true

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Felania Community</title>
+  <desc id="description">Self-hosted guarded releases and remote recovery for Linux device fleets.</desc>
+  <defs>
+    <radialGradient id="mint" cx="1" cy="0" r="1">
+      <stop offset="0" stop-color="#65f2bd" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#65f2bd" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#65f2bd" opacity=".14"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#071714"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <circle cx="1080" cy="30" r="480" fill="url(#mint)"/>
+  <g transform="translate(84 72)">
+    <rect width="64" height="64" rx="17" fill="#65f2bd"/>
+    <path d="M19 14h29v10H30v8h15v9H30v16H19z" fill="#071714"/>
+    <text x="82" y="32" fill="#f4f6f1" font-family="Arial, sans-serif" font-size="26" font-weight="700">Felania</text>
+    <text x="83" y="54" fill="#799087" font-family="monospace" font-size="12" letter-spacing="3">COMMUNITY</text>
+  </g>
+  <text x="84" y="292" fill="#f4f6f1" font-family="Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-4">Every edge,</text>
+  <text x="84" y="380" fill="#65f2bd" font-family="Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-4">within reach.</text>
+  <text x="88" y="455" fill="#90a39c" font-family="Arial, sans-serif" font-size="25">Self-hosted remote operations for Linux device fleets.</text>
+  <g transform="translate(88 520)">
+    <circle cx="7" cy="7" r="7" fill="#65f2bd"/>
+    <text x="29" y="15" fill="#b7cbc3" font-family="monospace" font-size="18">OUTBOUND ONLY · CANARY FIRST · API READY</text>
+  </g>
+</svg>

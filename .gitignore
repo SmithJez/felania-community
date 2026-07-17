@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+backups/
+*.dump
+*.dump.sha256
+*.log
+.DS_Store
+.idea/
+.vscode/

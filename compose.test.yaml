@@ -1,0 +1,44 @@
+name: felania-community-test
+
+services:
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://felania:test-postgres-password@db:5432/felania
+      PORT: 8080
+      PUBLIC_URL: http://127.0.0.1:18080
+      COOKIE_SECURE: "false"
+      POSTGRES_PASSWORD: test-postgres-password
+      JWT_SECRET: test-jwt-secret-00000000000000000000000000000000
+      CREDENTIAL_ENCRYPTION_KEY: test-credential-key-000000000000000
+      ADMIN_EMAIL: owner@example.test
+      ADMIN_PASSWORD: TestPassword123456
+      ADMIN_NAME: Community Owner
+      ORG_NAME: Community Test
+      TELEMETRY_RETENTION_DAYS: 7
+    ports:
+      - "127.0.0.1:18080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - felania-test
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: felania
+      POSTGRES_USER: felania
+      POSTGRES_PASSWORD: test-postgres-password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U felania -d felania"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    tmpfs:
+      - /var/lib/postgresql/data
+    networks:
+      - felania-test
+
+networks:
+  felania-test:

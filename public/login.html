@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Felania Community</title>
+  <link rel="stylesheet" href="/styles.css?v=20260712b">
+</head>
+<body class="auth-body">
+  <a class="brand auth-brand" href="/"><span class="brand-glyph">F</span><span><strong>Felania</strong><small>Community</small></span></a>
+  <main class="auth-shell">
+    <section class="auth-copy">
+      <p class="eyebrow"><span></span> Self-hosted operations console</p>
+      <h1>Welcome back<br>to the edge.</h1>
+      <p>A focused view of every device, site and signal that matters.</p>
+    </section>
+    <section class="auth-card">
+      <div><small>COMMUNITY EDITION</small><h2>Sign in</h2><p>Use the local Owner account configured in <code>.env</code>.</p></div>
+      <form id="login-form">
+        <label>Email<input id="email" name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+        <p id="login-error" class="form-error" role="alert"></p>
+        <button class="button button-primary button-full" type="submit">Open console <span>→</span></button>
+      </form>
+      <a class="back-link" href="/docs#troubleshooting">Can’t sign in? Open the recovery guide</a>
+      <a class="back-link back-link-secondary" href="/">← Back to Community Edition</a>
+    </section>
+  </main>
+  <script src="/login.js" defer></script>
+</body>
+</html>

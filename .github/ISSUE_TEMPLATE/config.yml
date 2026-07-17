@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Community questions
+    url: https://github.com/SmithJez/felania-community/discussions
+    about: Ask installation and usage questions without sharing secrets.
+  - name: Security report
+    url: https://github.com/SmithJez/felania-community/security/advisories/new
+    about: Report a vulnerability privately.

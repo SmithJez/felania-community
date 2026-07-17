@@ -1,0 +1,17 @@
+{
+  "name": "Felania Community",
+  "short_name": "Felania",
+  "description": "Self-hosted remote operations and guarded releases for Linux device fleets.",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#f4f6f1",
+  "theme_color": "#071714",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

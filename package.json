@@ -1,0 +1,25 @@
+{
+  "name": "felania-community",
+  "version": "0.1.0",
+  "private": false,
+  "license": "AGPL-3.0-only",
+  "description": "Self-hosted remote operations for Linux and OpenWrt device fleets",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js && node --check src/reset-password.js && node --check public/app.js && node --check public/demo.js && node --check public/login.js && sh -n public/install.sh && sh -n public/downloads/felania-agent.sh",
+    "check:all": "npm run check && node --check test/community-smoke.js && sh tests/check.sh",
+    "test:smoke": "node test/community-smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3"
+  }
+}
