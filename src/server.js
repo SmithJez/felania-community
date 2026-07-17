@@ -450,29 +450,16 @@ const systemBlueprints = [
     status: "active",
     readiness: [],
     blueprintVersion: 1
-  },
-  {
-    id: "bp_system_media_control",
-    slug: "media-control-system",
-    name: "Media Control System",
-    applicationName: "Media Control System",
-    summary: "Felania Studio media scheduling and control stack backed by PostgreSQL.",
-    category: "media",
-    composeTemplate: `services:\n  db:\n    image: postgres:16-alpine\n    restart: unless-stopped\n    environment:\n      POSTGRES_DB: mediacontrol\n      POSTGRES_USER: mediacontrol\n      POSTGRES_PASSWORD: \${MCS_DB_PASSWORD}\n    volumes:\n      - media-control-db:/var/lib/postgresql/data\n  app:\n    image: ghcr.io/smithjez/media-control-system:{{IMAGE_TAG}}\n    restart: unless-stopped\n    depends_on:\n      - db\n    environment:\n      ASPNETCORE_URLS: http://+:8080\n      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=mediacontrol;Username=mediacontrol;Password=\${MCS_DB_PASSWORD}\n    ports:\n      - "{{HOST_PORT}}:8080"\n    volumes:\n      - media-control-files:/app/wwwroot/Media\n      - media-control-uploads:/app/wwwroot/UploadedMedia\n      - media-control-keys:/app/keys\nvolumes:\n  media-control-db:\n  media-control-files:\n  media-control-uploads:\n  media-control-keys:`,
-    healthTargetTemplate: "http://127.0.0.1:{{HOST_PORT}}/health",
-    variables: [
-      { key: "IMAGE_TAG", label: "Image tag", type: "tag", required: true, default: "latest" },
-      { key: "HOST_PORT", label: "Device port", type: "port", required: true, default: "8080" },
-      { key: "MCS_DB_PASSWORD", label: "Database password", type: "secret", required: true, help: "Stored in Felania Secrets Vault and never added to Compose history." }
-    ],
-    sourceUrl: "https://github.com/SmithJez/MediaControlSystem",
-    status: "draft",
-    readiness: ["Publish a multi-architecture GHCR image", "Remove the bootstrap credential embedded in application source", "Expose a production health endpoint", "Validate persistent media storage paths"],
-    blueprintVersion: 1
   }
 ];
 
+const retiredSystemBlueprintIds = ["bp_system_media_control"];
+
 async function seedSystemBlueprints() {
+  await pool.query(
+    `DELETE FROM blueprints WHERE organization_id IS NULL AND id = ANY($1::text[])`,
+    [retiredSystemBlueprintIds]
+  );
   for (const blueprint of systemBlueprints) {
     await pool.query(
       `INSERT INTO blueprints
@@ -4229,7 +4216,7 @@ app.get("/api/openapi.json", (_req, res) => {
         ReleaseInput: {
           type: "object", required: ["applicationName", "version", "composeYaml", "deviceIds"],
           properties: {
-            applicationName: { type: "string", example: "Media Control" },
+            applicationName: { type: "string", example: "Edge Display" },
             version: { type: "string", example: "2.4.0" },
             composeYaml: { type: "string", description: "Docker Compose YAML, maximum 96 KB" },
             healthTarget: { type: "string", example: "http://127.0.0.1:8080/health", description: "Optional localhost HTTP health URL" },

@@ -39,6 +39,13 @@ async function main() {
   assert.equal(me.body.organization.plan, "community");
   assert.equal(me.body.role, "owner");
 
+  const blueprintCatalog = await request("/api/blueprints", { headers: { cookie } });
+  assert.deepEqual(
+    blueprintCatalog.body.blueprints.map((blueprint) => blueprint.id).sort(),
+    ["bp_system_docker_service", "bp_system_uptime_kuma"],
+    "only product-neutral system Blueprints should be seeded"
+  );
+
   const settings = await request("/api/settings", { headers: { cookie } });
   assert.equal(settings.body.edition, "community");
   assert.deepEqual(settings.body.invitations, []);
