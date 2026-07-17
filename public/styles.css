@@ -143,6 +143,26 @@ button { cursor: pointer; }
 .manifesto blockquote::first-line { color: var(--mint); }
 .manifesto > p:last-child { max-width: 570px; color: #90a39c; line-height: 1.8; }
 .landing-footer { display: flex; align-items: center; justify-content: space-between; padding-block: 50px; color: var(--muted); font-size: 11px; }
+.cloud-path-section { padding-bottom: 120px; }
+.cloud-path-card { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 70px; padding: 58px 64px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.58); box-shadow: var(--shadow); }
+.cloud-path-card h2 { margin: 0; font-size: clamp(38px,4.5vw,58px); line-height: 1; letter-spacing: -.055em; }
+.cloud-path-card > div:first-child > p:not(.eyebrow) { max-width: 650px; margin: 24px 0 30px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.cloud-path-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+.cloud-path-proof { overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: rgba(244,246,241,.72); }
+.cloud-path-proof span { display: grid; grid-template-columns: 32px 1fr; gap: 10px; padding: 20px; border-bottom: 1px solid var(--line); }
+.cloud-path-proof span:last-child { border-bottom: 0; }
+.cloud-path-proof b { color: var(--mint-dark); font: 500 9px "DM Mono"; }
+.cloud-path-proof strong { font-size: 11px; line-height: 1.5; }
+
+@media (max-width: 980px) {
+  .cloud-path-card { grid-template-columns: 1fr; gap: 40px; padding: 48px; }
+}
+
+@media (max-width: 640px) {
+  .cloud-path-section { padding-bottom: 80px; }
+  .cloud-path-card { gap: 34px; padding: 30px 24px; }
+  .cloud-path-actions { align-items: flex-start; flex-direction: column; }
+}
 
 .auth-body { min-height: 100vh; color: var(--white); background: var(--ink); }
 .auth-body::before { content: ""; position: fixed; inset: 0; opacity: .18; background-image: radial-gradient(rgba(101,242,189,.8) .65px, transparent .65px); background-size: 24px 24px; mask-image: radial-gradient(circle at 25% 50%, black, transparent 55%); }
