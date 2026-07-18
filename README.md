@@ -4,7 +4,32 @@ Self-hosted remote operations for Linux gateways, OpenWrt routers, kiosks, Jetso
 
 Felania Community installs one outbound-only Agent on each device. It collects health telemetry, raises alerts, runs audited allowlisted recovery actions, and deploys Docker Compose applications canary-first with health validation and rollback.
 
+[Try the no-signup demo](https://felania.com/demo?utm_source=github&utm_medium=community-readme&utm_campaign=open-beta) · [Compare Managed Cloud](https://felania.com/self-hosted-vs-cloud?utm_source=github&utm_medium=community-readme&utm_campaign=managed-cloud) · [Inspect the MIT-licensed Agent](https://github.com/SmithJez/felania-agent)
+
+[![Felania canary release and automatic rollback demo](https://felania.com/media/felania-edge-demo.gif)](https://felania.com/demo?utm_source=github&utm_medium=community-readme&utm_campaign=open-beta)
+
+The demo runs entirely in your browser: inspect an image, deploy to a canary, pass health gates, deliberately fail the fleet phase, and watch Felania roll the release back. Nothing is installed or saved.
+
 > **Beta:** use a non-critical fleet first, keep tested backups, and review the Agent before installing it as root.
+
+## See the workflow before installing
+
+1. Open the [interactive demo](https://felania.com/demo?utm_source=github&utm_medium=community-readme&utm_campaign=open-beta).
+2. Run a bad release to see per-device phases and automatic rollback.
+3. Run a healthy release to see the canary, health gate, and fleet rollout succeed.
+4. Choose self-hosted Community or the managed service using the comparison below.
+
+## Community or Managed Cloud?
+
+| | Community | Managed Cloud |
+| --- | --- | --- |
+| Control plane | Run it on your infrastructure | Operated at `felania.com` |
+| Data and backups | You own and operate them | Managed service and recovery path |
+| Upgrades | Pull, back up, build, verify | Handled by Felania |
+| Workspace | One local Owner | Trials, teams, billing, and support |
+| Best fit | Operators who want full control | Small teams that want the outcome without another server |
+
+Start with Community below, or read the detailed [Self-hosted vs Managed Cloud comparison](https://felania.com/self-hosted-vs-cloud?utm_source=github&utm_medium=community-readme&utm_campaign=managed-cloud). The hosted service is commercial; this repository remains usable on its own.
 
 ## Why self-host
 
@@ -34,7 +59,7 @@ Felania Community installs one outbound-only Agent on each device. It collects h
 
 Community Edition intentionally provisions one local Owner and one workspace. Public registration, trials, Stripe billing, the Felania support inbox, team invitations, and SaaS administration endpoints are disabled.
 
-The managed service adds hosted operations, upgrades, a managed recovery path, team onboarding, and commercial support. See the honest [Self-hosted vs Managed Cloud comparison](https://felania.com/self-hosted-vs-cloud?utm_source=github&utm_medium=community-readme&utm_campaign=managed-cloud) before choosing. It may include additional cloud or enterprise capabilities that are not part of this repository.
+The managed service adds hosted operations, upgrades, a managed recovery path, team onboarding, and commercial support. It may include additional cloud or enterprise capabilities that are not part of this repository.
 
 ## Requirements
 
